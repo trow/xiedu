@@ -1,0 +1,218 @@
+//ForceSpell,ApplySpell
+
+IF
+  Global("xdlv14fight","GLOBAL",0)
+  AttackedBy([ANYONE],DEFAULT)
+THEN
+  RESPONSE #100
+   SetGlobal("xdlv14fight","GLOBAL",1)
+   AttackReevaluate(LastAttackerOf(Myself),30)
+END
+
+
+IF
+  Global("xdlv14fight","GLOBAL",0)
+THEN
+  RESPONSE #10
+    NoAction()
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+	Global("Prep","LOCALS",0)
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",0)
+		SetGlobalTimer("DoneCasting","LOCALS",0)
+		SetGlobalTimer("see","LOCALS",60)
+		SetGlobal("Prep","LOCALS",1)			
+		ApplySpell(LastSeenBy(Myself),WIZARD_BREACH)
+		ApplySpell(LastSeenBy(Myself),WIZARD_DISPEL_MAGIC)		
+		ApplySpell(Myself,WIZARD_STONE_SKIN)
+		ApplySpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)			
+		ApplySpell(Myself,INQUIS_TRUE_SIGHT)							
+END
+
+//威娜的领域是洞察，可以无限放高级真视
+IF
+	GlobalTimerExpired("see","LOCALS")
+	GlobalTimerExpired("MyCast","LOCALS")
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		Spell(Myself,INQUIS_TRUE_SIGHT)                 //放高级真视
+		SetGlobalTimer("see","LOCALS",60)
+END
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HasItemEquiped("SCRL7R",Myself) // 死亡之雾
+	OR(9)
+		See(ThirdNearestEnemyOfType([0.0.0.MAGE_ALL]))
+		See(SecondNearestEnemyOfType([0.0.0.MAGE_ALL]))
+		See(NearestEnemyOfType([0.0.0.MAGE_ALL]))
+		See(ThirdNearestEnemyOfType([0.0.0.SORCERER]))
+		See(SecondNearestEnemyOfType([0.0.0.SORCERER]))
+		See(NearestEnemyOfType([0.0.0.SORCERER]))
+		See(ThirdNearestEnemyOfType([0.0.0.BARD_ALL]))
+		See(SecondNearestEnemyOfType([0.0.0.BARD_ALL]))
+		See(NearestEnemyOfType([0.0.0.BARD_ALL]))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		SetGlobalTimer("DoneCasting","LOCALS",4)
+		UseItem("SCRL7R",LastSeenBy(Myself)) // 死亡之雾
+END
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HasItemEquiped("SCRL7R",Myself) // 死亡之雾
+	OR(3)
+		See(NearestEnemyOfType([0.0.0.CLERIC_ALL]))
+		See(NearestEnemyOfType([0.0.0.DRUID_ALL]))
+		See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		SetGlobalTimer("DoneCasting","LOCALS",4)
+		UseItem("SCRL7R",LastSeenBy(Myself)) // 死亡之雾
+END
+
+
+//4231 INQUIS_DISPEL_MAGIC
+//4232 INQUIS_TRUE_SIGHT
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HaveSpell(INQUIS_DISPEL_MAGIC)
+	See(NearestEnemyOfType([PC]))
+	OR(2)
+		HasImmunityEffects(LastSeenBy(Myself))
+		CheckStatGT(LastSeenBy(Myself),0,STONESKINS)
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		Spell(LastSeenBy(Myself),INQUIS_DISPEL_MAGIC)                 //放高级dm
+END
+
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HasItemEquiped("POTN55",Myself) // 强力医疗药水
+	HPPercentLT(Myself,80)
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		UseItem("POTN55",Myself) // 强力医疗药水
+END
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HasItemEquiped("scrl2e",Myself)     //死云			
+	HasItemEquiped("STAF11",LastSeenBy(Myself))      // 大法师之杖
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		UseItem("scrl2e",LastSeenBy(Myself))   //看见恶心的就丢死云
+END
+
+//scrl1o
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	HasItemEquiped("scrl1o",Myself)
+	OR(3)
+		See(NearestEnemyOfType([PC.0.0.FIGHTER_ALL]))
+		See(NearestEnemyOfType([PC.0.0.PALADIN_ALL]))
+		See(NearestEnemyOfType([PC.0.0.RANGER_ALL]))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",6)
+		UseItem("scrl1o",LastSeenBy(Myself))           //放减速
+END
+
+
+IF
+	ActionListEmpty()
+	OR(3)
+		See(NearestEnemyOfType([PC.0.0.MAGE_ALL]))
+		See(NearestEnemyOfType([PC.0.0.SORCERER]))
+		See(NearestEnemyOfType([PC.0.0.BARD_ALL]))
+	Allegiance(LastSeenBy(Myself),GOODCUTOFF)
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	ActionListEmpty()
+	OR(3)
+		See(NearestEnemyOfType([PC.0.0.CLERIC_ALL]))
+		See(NearestEnemyOfType([PC.0.0.DRUID_ALL]))
+		See(NearestEnemyOfType([PC.0.0.BARD_ALL]))
+	Allegiance(LastSeenBy(Myself),GOODCUTOFF)
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	See(WorstAC)
+	ActionListEmpty()
+	Allegiance(LastSeenBy(Myself),GOODCUTOFF)
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	See(NearestEnemyOfType([PC]))
+	ActionListEmpty()
+	Allegiance(LastSeenBy(Myself),GOODCUTOFF)
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	Allegiance(LastSeenBy(Myself),GOODCUTOFF)
+	ActionListEmpty()
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	Allegiance(Myself,ENEMY)
+	InMyArea(Player1)
+	ActionListEmpty()
+THEN
+	RESPONSE #100
+		Attack(Player1)
+END
+
+IF
+  AttackedBy([ANYONE],DEFAULT)
+THEN
+  RESPONSE #100
+    AttackReevaluate(LastAttackerOf(Myself),30)
+END
+
+IF
+	Allegiance(Myself,ENEMY)
+	!See([GOODCUTOFF])
+THEN
+	RESPONSE #100
+		MoveToObject(Player1)
+END
+
+
+IF
+  ActionListEmpty()
+  !See(NearestEnemyOf(Myself))  
+THEN
+  RESPONSE #100
+    SetGlobal("Prep","LOCALS",0)			
+END
+

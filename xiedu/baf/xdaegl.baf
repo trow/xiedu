@@ -1,0 +1,157 @@
+//艾尔格拉
+
+////////////////////////////////////////
+// Original Script
+////////////////////////////////////////
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+  !Class(Myself,INNOCENT)
+THEN
+  RESPONSE #100
+    Enemy()
+    MoveToObject(LastHeardBy(Myself))
+END
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Heard([ANYONE],89)
+  !Class(Myself,INNOCENT)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(LastHeardBy(Myself))
+    Continue()
+END
+
+
+//****************************************
+
+IF
+	OR(7)
+		See(Player1)
+		See(Player2)
+		See(Player3)
+		See(NearestEnemyOf(Myself))
+		See(Player4)
+		See(Player5)
+		See(Player6)
+	Global("DemiCC","LOCALS",0)
+THEN
+	RESPONSE #100
+		SetGlobal("DemiCC","LOCALS",1)
+		//DisplayString(Myself,25951) // 法术定序
+		ReallyForceSpell(LastSeenBy(Myself),WIZARD_DISPEL_MAGIC)
+		ReallyForceSpell(LastSeenBy(Myself),WIZARD_CHAOS)
+		//DisplayString(Myself,26328) // 连锁意外术
+		ReallyForceSpell(Myself,WIZARD_TELEPORT_FIELD)
+		ReallyForceSpell(Myself,WIZARD_TELEPORT_FIELD)
+		ReallyForceSpell(Myself,CLERIC_PHYSICAL_MIRROR)
+		ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+		//DisplayString(Myself,40252) // 意外术 - 防护魔法武器伤害
+		ReallyForceSpell(Myself,WIZARD_STONE_SKIN)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+		ReallyForceSpell(Myself,WIZARD_VOCALIZE)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_ENERGY)		
+		ReallyForceSpell(Myself,WIZARD_SPELL_IMMUNITY_ABJURATION)		
+		Continue()
+END
+
+IF
+	!GlobalTimerNotExpired("DemiTS","LOCALS")
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("DemiTS","LOCALS",120)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_TELEPORT_FIELD)
+		ReallyForceSpell(Myself,CLERIC_PHYSICAL_MIRROR)
+		ReallyForceSpell(Myself,WIZARD_SPELL_TRAP)
+END
+
+
+//**************************
+IF
+	See(NearestEnemyOf(Myself))
+THEN  
+	RESPONSE #10		 
+		ForceSpell(LastSeenBy(Myself),WIZARD_DISPEL_MAGIC)
+	RESPONSE #10		 
+		ForceSpell(LastSeenBy(Myself), WIZARD_CONE_OF_COLD)
+	RESPONSE #10		 
+		ForceSpell(LastSeenBy(Myself),WIZARD_ABI_DALZIMS_HORRID_WILTING)
+		RESPONSE #10		 	
+		ForceSpell(LastSeenBy(Myself),WIZARD_ICE_STORM)		
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_DRAGONS_BREATH)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_SPELL_STRIKE)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_BIGBYS_CRUSHING_HAND)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_SYMBOL_FEAR)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_PIERCE_SHIELD)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),POWERWORD_BLIND)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_RUBY_RAY_OF_REVERSAL)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_DEATH_FOG)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_PIERCE_MAGIC)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_BREACH)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_CHAOS)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_LOWER_RESISTANCE)
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_GREATER_MALISON)			
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),INQUIS_TRUE_SIGHT)	
+		RESPONSE #10
+		ForceSpell(LastSeenBy(Myself),WIZARD_WARDING_WHIP)		
+		RESPONSE #20
+    ForceSpell(Myself,WIZARD_STONE_SKIN)
+		ForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+    ForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_SPELL_IMMUNITY_ABJURATION)		
+END
+
+IF
+	Allegiance(Myself,ENEMY)
+	ActionListEmpty()
+	InMyArea(Player1)
+THEN
+	RESPONSE #10
+	  ReallyForceSpell(Myself,WIZARD_STONE_SKIN)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)		
+		ReallyForceSpell(Myself,WIZARD_SPELL_IMMUNITY_ABJURATION)	
+		Spell(Myself,INQUIS_TRUE_SIGHT)               
+	RESPONSE #10			
+		MoveToPoint([250.250])
+		RESPONSE #10			
+		MoveToPoint([755.250])
+		RESPONSE #10			
+		MoveToPoint([250.650])
+		RESPONSE #10			
+		MoveToPoint([750.750])
+END
+
+IF
+		ActionListEmpty()
+THEN
+	RESPONSE #100
+		RandomWalkContinuous()
+END

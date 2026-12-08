@@ -1,0 +1,16 @@
+IF
+Global("MOVETOFY","GLOBAL",1)
+Global("XDMOVEED","GLOBAL",0)
+THEN
+RESPONSE #100
+    ActionOverride(Player1,LeaveAreaLUAPanic("xdfy01","",[420.450],6))
+    ActionOverride(Player1,LeaveAreaLUA("xdfy01","",[420.450],6))
+    ActionOverride(Player2,LeaveAreaLUA("xdfy01","",[500.450],6))
+    ActionOverride(Player3,LeaveAreaLUA("xdfy01","",[420.490],6))
+    ActionOverride(Player4,LeaveAreaLUA("xdfy01","",[500.490],6))
+    ActionOverride(Player5,LeaveAreaLUA("xdfy01","",[420.510],6))
+    ActionOverride(Player6,LeaveAreaLUA("xdfy01","",[500.510],6))
+    ReallyForceSpell(Player1,WIZARD_STONE_SKIN)		
+    SetGlobal("MOVETOFY","GLOBAL",0)
+    SetGlobal("XDMOVEED","GLOBAL",1)
+END

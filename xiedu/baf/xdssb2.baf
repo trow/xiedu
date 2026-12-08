@@ -1,0 +1,447 @@
+//死神班2
+
+
+////////////////////////////////////////
+// Original Script
+////////////////////////////////////////
+
+IF
+  Heard([ANYONE],89)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(LastHeardBy(Myself))
+    		ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_ENERGY)	
+		ReallyForceSpell(Myself,WIZARD_INVISIBILITY)	
+		ReallyForceSpell(Myself,WIZARD_STONE_SKIN)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+		ReallyForceSpell(Myself,WIZARD_SPELL_IMMUNITY_ABJURATION)	
+    Continue()
+END
+
+//************************
+
+IF
+	OR(7)
+		See(Player1)
+		See(Player2)
+		See(Player3)
+		See(NearestEnemyOf(Myself))
+		See(Player4)
+		See(Player5)
+		See(Player6)
+	Global("DemiCC","LOCALS",0)
+THEN
+	RESPONSE #100
+		SetGlobal("DemiCC","LOCALS",1)
+		ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_ENERGY)	
+		ReallyForceSpell(Myself,WIZARD_INVISIBILITY)	
+		ReallyForceSpell(Myself,WIZARD_STONE_SKIN)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+		ReallyForceSpell(Myself,WIZARD_SPELL_IMMUNITY_ABJURATION)	
+		Continue()
+END
+
+IF
+	See(Player1)
+	False()
+THEN
+	RESPONSE #100
+END
+
+
+IF
+	CheckStatLT(SixthNearestEnemyOf(Myself),1,STONESKINS)
+	See(SixthNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(FifthNearestEnemyOf(Myself),1,STONESKINS)
+	See(FifthNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(FourthNearestEnemyOf(Myself),1,STONESKINS)
+	See(FourthNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(ThirdNearestEnemyOf(Myself),1,STONESKINS)
+	See(ThirdNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOf(Myself),1,STONESKINS)
+	See(SecondNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOf(Myself),1,STONESKINS)
+	See(NearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOfType([GOODCUTOFF.0.0.DRUID_ALL]),1,STONESKINS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.DRUID_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOfType([GOODCUTOFF.0.0.DRUID_ALL]),1,STONESKINS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.DRUID_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]),1,STONESKINS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]),1,STONESKINS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOfType([GOODCUTOFF.0.0.BARD_ALL]),1,STONESKINS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.BARD_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOfType([GOODCUTOFF.0.0.BARD_ALL]),1,STONESKINS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.BARD_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(ThirdNearestEnemyOf(Myself),1,STONESKINS)
+	StateCheck(ThirdNearestEnemyOf(Myself),STATE_HELPLESS)
+	See(ThirdNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOf(Myself),1,STONESKINS)
+	StateCheck(SecondNearestEnemyOf(Myself),STATE_HELPLESS)
+	See(SecondNearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOf(Myself),1,STONESKINS)
+	StateCheck(NearestEnemyOf(Myself),STATE_HELPLESS)
+	See(NearestEnemyOf(Myself))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	StateCheck(SecondNearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]),STATE_HELPLESS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	StateCheck(NearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]),STATE_HELPLESS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.CLERIC_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(ThirdNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	See(ThirdNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(ThirdNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	StateCheck(ThirdNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),STATE_HELPLESS)
+	See(ThirdNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(SecondNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	StateCheck(SecondNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),STATE_HELPLESS)
+	See(SecondNearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	CheckStatLT(NearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),1,STONESKINS)
+	StateCheck(NearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]),STATE_HELPLESS)
+	See(NearestEnemyOfType([GOODCUTOFF.0.0.MAGE_ALL]))
+	False()
+THEN
+	RESPONSE #100
+END
+
+IF
+	!GlobalTimerNotExpired("Venduris Detect","LOCALS")
+	!ModalState(STEALTH)
+THEN
+	RESPONSE #100
+		SetGlobalTimer("Venduris Detect","LOCALS",30)
+		ReallyForceSpell(Myself,THIEF_DETECT_ILLUSION)
+		DisplayStringHead(Myself,31858) // 侦测幻象
+END
+
+IF
+	!Global("Healing","LOCALS",1)
+	!GlobalTimerNotExpired("Venduris See_Inv","LOCALS")
+	!ModalState(STEALTH)
+	OR(6)
+		StateCheck(Player1,STATE_IMPROVEDINVISIBILITY)
+		StateCheck(Player2,STATE_IMPROVEDINVISIBILITY)
+		StateCheck(Player3,STATE_IMPROVEDINVISIBILITY)
+		StateCheck(Player4,STATE_IMPROVEDINVISIBILITY)
+		StateCheck(Player5,STATE_IMPROVEDINVISIBILITY)
+		StateCheck(Player6,STATE_IMPROVEDINVISIBILITY)
+THEN
+	RESPONSE #75
+		SetGlobalTimer("Venduris See_Inv","LOCALS",10)
+		ReallyForceSpell(Myself,THIEF_DETECT_ILLUSION)
+		DisplayStringHead(Myself,31858) // 侦测幻象
+	RESPONSE #25
+		SetGlobalTimer("Venduris See_Inv","LOCALS",10)
+		DisplayStringHead(Myself,31859) // 幻象侦测失败
+END
+
+IF
+	!Global("Healing","LOCALS",1)
+	!GlobalTimerNotExpired("Venduris See_Inv","LOCALS")
+	!ModalState(STEALTH)
+	OR(6)
+		StateCheck(Player1,STATE_INVISIBLE)
+		StateCheck(Player2,STATE_INVISIBLE)
+		StateCheck(Player3,STATE_INVISIBLE)
+		StateCheck(Player4,STATE_INVISIBLE)
+		StateCheck(Player5,STATE_INVISIBLE)
+		StateCheck(Player6,STATE_INVISIBLE)
+THEN
+	RESPONSE #75
+		SetGlobalTimer("Venduris See_Inv","LOCALS",10)
+		ReallyForceSpell(Myself,THIEF_DETECT_ILLUSION)
+		DisplayStringHead(Myself,31858) // 侦测幻象
+	RESPONSE #25
+		SetGlobalTimer("Venduris See_Inv","LOCALS",10)
+		DisplayStringHead(Myself,31859) // 幻象侦测失败
+END
+
+IF
+	Global("Healing","LOCALS",1)
+	OR(2)
+		HPGT(Myself,93)
+		!HasItem("POTN52",Myself) // 强力医疗药水
+THEN
+	RESPONSE #100
+		SetGlobal("Healing","LOCALS",0)
+END
+
+IF
+	HPLT(Myself,75)
+	!Global("Healing","LOCALS",1)
+	!GlobalTimerNotExpired("UsePotions","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("UsePotions","LOCALS",6)
+		SetGlobal("Healing","LOCALS",1)
+		UseItem("POTN10",Myself) // 隐形药水
+		MoveToPoint([920.930])
+END
+
+IF
+	HPLT(Myself,75)
+	Global("Healing","LOCALS",1)
+	!StateCheck(Myself,STATE_INVISIBLE)
+	!GlobalTimerNotExpired("UsePotions","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("UsePotions","LOCALS",6)
+		UseItem("POTN10",Myself) // 隐形药水
+		RunAwayFrom(NearestEnemyOf(Myself),75)
+END
+
+IF
+	Global("Healing","LOCALS",1)
+	!GlobalTimerNotExpired("UsePotions","LOCALS")
+	HasItem("POTN52",Myself) // 强力医疗药水
+	HPLT(Myself,95)
+THEN
+	RESPONSE #100
+		SetGlobalTimer("UsePotions","LOCALS",6)
+		UseItem("POTN52",Myself) // 强力医疗药水
+		RunAwayFrom(NearestEnemyOf(Myself),45)
+END
+
+IF
+	!StateCheck(Myself,STATE_INVISIBLE)
+	HasItem("POTN10",Myself) // 隐形药水
+	!GlobalTimerNotExpired("UsePotions","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("UsePotions","LOCALS",6)
+		UseItem("POTN10",Myself) // 隐形药水
+END
+
+IF
+	!StateCheck(Myself,STATE_INVISIBLE)
+	HasItem("POTN10",Myself) // 隐形药水
+	GlobalTimerNotExpired("UsePotions","LOCALS")
+THEN
+	RESPONSE #30
+		MoveToPoint([45.45])
+	RESPONSE #40
+		MoveToPoint([34.870])
+	RESPONSE #30
+		MoveToPoint([610.270])
+END
+
+IF
+	!StateCheck(LastSeenBy(Myself),STATE_INVISIBLE)
+	!Global("Healing","LOCALS",1)
+	StateCheck(Myself,STATE_INVISIBLE)
+	OR(2)
+		GlobalTimerNotExpired("UsePotions","LOCALS")
+		ActionListEmpty()
+THEN
+	RESPONSE #100
+		Attack(LastSeenBy(Myself))
+END
+
+IF
+	Global("Hiding","LOCALS",1)
+	ModalState(STEALTH)
+THEN
+	RESPONSE #100
+		SetGlobal("Hiding","LOCALS",0)
+END
+
+IF
+	!HasItem("POTN10",Myself) // 隐形药水
+	!StateCheck(Myself,STATE_INVISIBLE)
+	!ModalState(STEALTH)
+	!Global("Hiding","LOCALS",1)
+THEN
+	RESPONSE #100
+		SetGlobal("Hiding","LOCALS",1)
+		Continue()
+END
+
+IF
+	Global("Hiding","LOCALS",1)
+	LOS(NearestEnemyOf(Myself),22)
+THEN
+	RESPONSE #20
+		RunAwayFrom(NearestEnemyOf(Myself),75)
+	RESPONSE #20
+		MoveToPointNoInterrupt([290.745])
+	RESPONSE #20
+		MoveToPointNoInterrupt([330.735])
+	RESPONSE #20
+		AttackOneRound(LastSeenBy(Myself))
+END
+
+IF
+	Global("Hiding","LOCALS",1)
+	!See(NearestEnemyOf(Myself))
+	!StateCheck(Myself,STATE_INVISIBLE)
+	!ModalState(STEALTH)
+THEN
+	RESPONSE #100
+		Hide()
+		MoveToObjectNoInterrupt(Player1)
+END
+
+IF
+	!Global("Healing","LOCALS",1)
+	!See([GOODCUTOFF])
+	!Detect([GOODCUTOFF])
+THEN
+	RESPONSE #100
+		MoveToObject(Player1)
+END
+
+IF
+	ActionListEmpty()
+	GlobalTimerNotExpired("UsePotions","LOCALS")
+	!StateCheck(Myself,STATE_INVISIBLE)
+THEN
+	RESPONSE #100
+		RunAwayFrom(NearestEnemyOf(Myself),75)
+END
+
+IF
+		!See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		RandomWalkContinuous()
+END

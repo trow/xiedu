@@ -1,0 +1,195 @@
+//ÒøÁúË¹¶Ù
+
+////////////////////////////////////////
+// Original Script
+////////////////////////////////////////
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+  !Class(Myself,INNOCENT)
+THEN
+  RESPONSE #100
+    Enemy()
+    MoveToObject(LastHeardBy(Myself))
+END
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Heard([ANYONE],89)
+  !Class(Myself,INNOCENT)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(LastHeardBy(Myself))
+    Continue()
+END
+
+//************************
+
+IF  
+  InMyArea(Player1)
+	Global("Prep","LOCALS",0)
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		SetGlobalTimer("MyCast","LOCALS",0)
+		SetGlobalTimer("DoneCasting","LOCALS",0)		
+		SetGlobal("Prep","LOCALS",1)				
+		ReallyForceSpell(Myself,WIZARD_STONE_SKIN)		
+		ReallyForceSpell(LastSeenBy(Myself),WIZARD_LOWER_RESISTANCE)			
+		ReallyForceSpell(Myself,BEHOLDER_SPELL_TURNING)
+		ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+		ReallyForceSpell(Myself,WIZARD_HASTE)
+		ApplySpell(Myself,WIZARD_INVISIBILITY)
+END
+
+// Target!
+IF
+    OR(9) // default ...
+      See(NearestEnemyOf(Myself))
+      See(Player1)
+      See(Player2)
+      See(Player3)
+      See(Player4)
+      See(Player5)
+      See(Player6)
+      See(LastAttackerOf(Myself))
+      See(NearestEnemyOf(Myself)) // intentional duplicate
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(SixthNearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(SixthNearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(SixthNearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(SixthNearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(FifthNearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(FifthNearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(FifthNearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(FifthNearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(FourthNearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(FourthNearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(FourthNearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(FourthNearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(ThirdNearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(ThirdNearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(ThirdNearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(ThirdNearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(SecondNearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(SecondNearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(SecondNearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(SecondNearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+
+IF
+    CheckStat(NearestEnemyOfType([GOODCUTOFF]),0,STONESKINS)
+    !StateCheck(NearestEnemyOfType([GOODCUTOFF]),STATE_IMPROVEDINVISIBILITY)
+    CheckStat(NearestEnemyOfType([GOODCUTOFF]),0,SANCTUARY)
+    See(NearestEnemyOfType([GOODCUTOFF]))
+    False()
+THEN
+    RESPONSE #100
+END
+/////////////////////////////////////////////////////////////////////
+
+IF
+	GlobalTimerExpired("MyCast","LOCALS")
+	See(NearestEnemyOf(Myself))
+THEN  
+	RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)
+		ForceSpell(LastSeenBy(Myself),WIZARD_DISPEL_MAGIC)
+	RESPONSE #30
+		SetGlobalTimer("MyCast","LOCALS",6)
+		ForceSpell(LastSeenBy(Myself), WIZARD_CONE_OF_COLD)
+	RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)		
+		ForceSpell(LastSeenBy(Myself),CLERIC_HOLD_PERSON)
+	RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)		
+		ReallyForceSpell(NearestEnemyOf(Myself),DRAGON_FEAR)
+		RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)	
+		ForceSpell(LastSeenBy(Myself),DRAGON_WING_BUFFET)		
+		RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)	
+		ForceSpell(LastSeenBy(Myself),SILVER_DRAGON_BREATH_PARALIZATION)
+		RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)	
+		ForceSpell(LastSeenBy(Myself),SILVER_DRAGON_BREATH_COLD)
+		RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)	
+		ForceSpell(Myself,WIZARD_ICE_STORM)
+		RESPONSE #10
+		SetGlobalTimer("MyCast","LOCALS",6)	
+		ForceSpell(LastSeenBy(Myself),CLERIC_HOLD_PERSON)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),35)
+END
+
+
+IF
+    Allegiance(Myself,ENEMY)
+    !Allegiance(LastSeenBy(Myself),ENEMY)
+THEN
+    RESPONSE #100
+        Attack(LastSeenBy(Myself))
+END
+
+IF
+	Allegiance(Myself,ENEMY)
+THEN
+	RESPONSE #100
+		MoveToObject(NearestEnemyOf(Myself))
+END
+
+
+IF
+	AttackedBy([GOODCUTOFF],DEFAULT)
+	Allegiance(Myself,NEUTRAL)
+THEN
+	RESPONSE #100
+		Enemy()
+END

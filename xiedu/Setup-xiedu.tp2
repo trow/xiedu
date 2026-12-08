@@ -1,0 +1,138 @@
+BACKUP ~xiedu/back~
+AUTHOR ~lighting_pig@sina.com.cn~
+
+LANGUAGE ~Simplified Chinese~
+         ~schinese~
+         ~xiedu/tra/schinese/setup.tra~
+         
+BEGIN  @1
+
+COMPILE ~xiedu/d/xb_lv14.d~
+USING ~~
+
+COMPILE ~xiedu/d/xd_glgl.d~
+USING ~~
+
+COMPILE ~xiedu/d/xdmaike.d~
+USING ~~
+
+COPY	~xiedu/itm/XB_ITEM1.itm~         ~override~  //npc付腕
+	      SAY NAME2 @100
+        SAY DESC  @101
+                
+COPY	~xiedu/itm/xd_movet.itm~         ~override~  //传送戒指
+	      SAY NAME2 @102
+        SAY DESC  @103
+        
+COPY	~xiedu/itm/xdyaol.itm~         ~override~  //妖莲战甲（神器）
+	      SAY NAME2 @104
+        SAY DESC  @105    
+        
+COPY	~xiedu/itm/xdliand.itm~         ~override~  //风月的死神镰刀
+	      SAY NAME2 @106
+        SAY DESC  @107      
+        
+COPY	~xiedu/itm/xdzhanq.itm~         ~override~  //龙魂战枪
+	      SAY NAME2 @108
+        SAY DESC  @109      
+
+COPY	~xiedu/itm/xd12yz_.itm~         ~override~  //黄昏之十二乐章未完成版（神器）
+	      SAY NAME2 @110
+        SAY DESC  @111     
+
+COPY	~xiedu/itm/xd12yz.itm~         ~override~  //黄昏之十二乐章完成版（大神器）
+	      SAY NAME2 @112
+        SAY DESC  @113    
+        
+COPY	~xiedu/spl/xdsp001.spl~         ~override~ 
+COPY	~xiedu/itm/xdwowal.itm~         ~override~  //A.L
+	      SAY NAME2 @114
+        SAY DESC  @115      
+        
+COPY	~xiedu/itm/xdxkbl.itm~         ~override~  //星空碧落
+	      SAY NAME2 @116
+        SAY DESC  @117            
+
+COPY	~xiedu/itm/xdfsdx.itm~         ~override~  //序列器法袍
+	      SAY NAME2 @118
+        SAY DESC  @119    
+
+COPY	~xiedu/cre/xb_lv14.cre~         ~override~    //塞拉菲
+        SAY NAME1 @4
+        SAY NAME2 @4
+COMPILE ~xiedu/baf/xb_lv14.baf~  
+
+COPY	~xiedu/map/xdfy01.are~         ~override~    //地图
+COPY	~xiedu/map/xdfy01.mos~         ~override~
+COPY	~xiedu/map/xdfy01.tis~         ~override~
+COPY	~xiedu/map/xdfy01.wed~         ~override~
+COMPILE ~xiedu/map/xdmap01.baf~  
+
+COPY	~xiedu/cre/xd_fy.cre~         ~override~    //风月
+        SAY NAME1 @5
+        SAY NAME2 @5
+COMPILE ~xiedu/baf/xd_fy.baf~  
+
+COPY	~xiedu/cre/xd_glgl.cre~         ~override~    //控法之格利高里
+        SAY NAME1 @9
+        SAY NAME2 @9
+COMPILE ~xiedu/baf/xd_glgl.baf~  
+
+COPY	~xiedu/cre/xdmaike.cre~         ~override~    //麦克白
+        SAY NAME1 @16
+        SAY NAME2 @16
+COMPILE ~xiedu/baf/xd_mike.baf~  
+        
+COPY	~xiedu/cre/xdande.cre~         ~override~    //安德罗妮
+        SAY NAME1 @11
+        SAY NAME2 @11
+COMPILE ~xiedu/baf/xdande.baf~       
+
+COPY	~xiedu/cre/xdhwshd.cre~         ~override~    //黑武士皇帝
+        SAY NAME1 @12
+        SAY NAME2 @12
+COMPILE ~xiedu/baf/xdhwshd.baf~      
+
+COPY	~xiedu/cre/xdguh.cre~         ~override~    //骨皇
+        SAY NAME1 @13
+        SAY NAME2 @13
+COMPILE ~xiedu/baf/xdguh.baf~   
+
+COPY	~xiedu/cre/xdxiusi.cre~         ~override~    //修斯
+        SAY NAME1 @8
+        SAY NAME2 @8
+COMPILE ~xiedu/baf/xdxiusi.baf~  
+
+COPY	~xiedu/cre/xdssb.cre~         ~override~    //死神班
+        SAY NAME1 @10
+        SAY NAME2 @10
+COMPILE ~xiedu/baf/xdssb.baf~  
+
+COPY	~xiedu/cre/xdssb2.cre~         ~override~    //死神班
+        SAY NAME1 @10
+        SAY NAME2 @10
+COMPILE ~xiedu/baf/xdssb2.baf~  
+
+COPY	~xiedu/cre/xdylsd.cre~         ~override~    //银龙斯顿
+        SAY NAME1 @15
+        SAY NAME2 @15
+COMPILE ~xiedu/baf/xdylsd.baf~  
+
+COPY	~xiedu/cre/xdaegl.cre~         ~override~    //艾尔格拉
+        SAY NAME1 @14
+        SAY NAME2 @14
+COMPILE ~xiedu/baf/xdaegl.baf~ 
+
+COPY	~xiedu/cre/xdluog.cre~         ~override~    //罗格
+        SAY NAME1 @7
+        SAY NAME2 @7
+COMPILE ~xiedu/baf/xdluog.baf~ 
+
+COPY	~xiedu/cre/xdweina.cre~         ~override~    //威娜
+        SAY NAME1 @6
+        SAY NAME2 @6
+COMPILE ~xiedu/baf/xdweina.baf~ 
+        
+EXTEND_BOTTOM ~AR0700.bcs~ ~xiedu/baf/xb_lv14soa.baf~    //塞拉菲
+EXTEND_BOTTOM ~Baldur.bcs~ ~xiedu/baf/xd_movet.baf~      //传送戒指
+EXTEND_BOTTOM ~Baldur25.bcs~ ~xiedu/baf/xd_movet.baf~    //传送戒指

@@ -1,0 +1,301 @@
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(HARDEST)
+  GlobalLT("txxdlv14","GLOBAL",8)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.300],0)   //麦克白
+    CreateCreature("xdande",[20.440],0)   //安德罗妮
+    CreateCreature("xdhwshd",[920.440],0)   //黑武士皇帝
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("xdxiusi",[880.120],0)   //修斯
+    CreateCreature("xdssb",[300.120],0)   //死神班
+    CreateCreature("xdylsd",[90.75],0)   //银龙斯顿
+    CreateCreature("xdaegl",[194.85],0)   //艾尔格拉
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    CreateCreature("xdweina",[880.720],0)   //威娜
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(HARDEST)
+  GlobalGT("txxdlv14","GLOBAL",7)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.400],0)   //麦克白
+    CreateCreature("xdande",[20.440],0)   //安德罗妮
+    CreateCreature("xdhwshd",[920.440],0)   //黑武士皇帝
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("xdxiusi",[880.120],0)   //修斯
+    CreateCreature("xdssb2",[300.120],0)   //死神班2
+    CreateCreature("xdylsd",[90.75],0)   //银龙斯顿
+    CreateCreature("xdaegl",[194.85],0)   //艾尔格拉
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    CreateCreature("xdweina",[880.720],0)   //威娜
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(HARD)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.400],0)   //麦克白
+    CreateCreature("xdande",[20.440],0)   //安德罗妮
+    CreateCreature("xdhwshd",[920.440],0)   //黑武士皇帝
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("xdxiusi",[880.120],0)   //修斯
+    CreateCreature("xdaegl",[194.85],0)   //艾尔格拉
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    CreateCreature("xdweina",[880.720],0)   //威娜
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(NORMAL)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.400],0)   //麦克白
+    CreateCreature("xdande",[20.440],0)   //安德罗妮
+    CreateCreature("xdhwshd",[920.440],0)   //黑武士皇帝
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("xdxiusi",[880.120],0)   //修斯
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(EASY)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.400],0)   //麦克白
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("xdxiusi",[880.120],0)   //修斯
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+IF
+  Global("FYMAPPrep","GLOBAL",0)
+  Difficulty(EASIEST)
+THEN
+  RESPONSE #100
+    StartCutSceneMode()
+    SetGlobal("FYMAPPrep","GLOBAL",1)
+    CreateCreature("XD_FY",[450.50],0)      // ~风月~
+    CreateCreature("XD_GLGL",[920.45],0)    // ~格里高利~
+    CreateCreature("XDMAIKE",[450.400],0)   //麦克白
+    CreateCreature("xdguh",[80.720],0)   //骨皇
+    CreateCreature("XDLUOG",[694.85],0)   //罗格
+    TriggerActivation("Tran0001",FALSE)    
+    EndCutSceneMode()	
+END
+
+IF  
+  Global("FenyueFight","GLOBAL",0)
+  InMyArea(Player1)
+THEN
+  RESPONSE #10    
+    ActionOverride("XDMAIKE",StartDialogNoSet(Player1))
+END
+
+
+IF
+  Difficulty(HARDEST)
+  OR(2)
+    Dead("XD_FY")  // 
+    !AreaCheckObject("xdfy01","XD_FY")  // ~风月~
+  OR(2)
+    Dead("XD_GLGL")  // 
+    !AreaCheckObject("xdfy01","XD_GLGL")  // ~格里高利~
+    OR(2)
+    Dead("XDMAIKE")  // 
+    !AreaCheckObject("xdfy01","XDMAIKE")  // ~麦克白~
+    OR(2)
+    Dead("xdande")  // 
+    !AreaCheckObject("xdfy01","xdande")  // ~安德罗妮~
+    OR(2)
+    Dead("xdhwshd")  // 
+    !AreaCheckObject("xdfy01","xdhwshd")  // ~黑武士皇帝~
+    OR(2)
+    Dead("xdguh")  // 
+    !AreaCheckObject("xdfy01","xdguh")  // ~骨皇~
+    OR(2)
+    Dead("xdxiusi")  // 
+    !AreaCheckObject("xdfy01","xdxiusi")  // ~修斯~
+    OR(2)
+    Dead("xdylsd")  // 
+    !AreaCheckObject("xdfy01","xdylsd")  // ~银龙斯顿~
+    OR(2)
+    Dead("xdaegl")  // 
+    !AreaCheckObject("xdfy01","xdaegl")  // ~艾尔格拉~
+    OR(2)
+    Dead("XDLUOG")  // 
+    !AreaCheckObject("xdfy01","XDLUOG")  // ~罗格~
+    OR(2)
+    Dead("xdweina")  // 
+    !AreaCheckObject("xdfy01","xdweina")  // ~威娜~
+    //
+  Global("XDFyLeave","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XDFyLeave","GLOBAL",1)
+    TriggerActivation("Tran0001",TRUE)
+END
+
+IF
+  Difficulty(HARD)
+  OR(2)
+    Dead("XD_FY")  // 
+    !AreaCheckObject("xdfy01","XD_FY")  // ~风月~
+  OR(2)
+    Dead("XD_GLGL")  // 
+    !AreaCheckObject("xdfy01","XD_GLGL")  // ~格里高利~
+    OR(2)
+    Dead("XDMAIKE")  // 
+    !AreaCheckObject("xdfy01","XDMAIKE")  // ~麦克白~
+    OR(2)
+    Dead("xdande")  // 
+    !AreaCheckObject("xdfy01","xdande")  // ~安德罗妮~
+    OR(2)
+    Dead("xdhwshd")  // 
+    !AreaCheckObject("xdfy01","xdhwshd")  // ~黑武士皇帝~
+    OR(2)
+    Dead("xdguh")  // 
+    !AreaCheckObject("xdfy01","xdguh")  // ~骨皇~
+    OR(2)
+    Dead("xdxiusi")  // 
+    !AreaCheckObject("xdfy01","xdxiusi")  // ~修斯~
+    OR(2)
+    Dead("xdaegl")  // 
+    !AreaCheckObject("xdfy01","xdaegl")  // ~艾尔格拉~
+    OR(2)
+    Dead("XDLUOG")  // 
+    !AreaCheckObject("xdfy01","XDLUOG")  // ~罗格~
+    OR(2)
+    Dead("xdweina")  // 
+    !AreaCheckObject("xdfy01","xdweina")  // ~威娜~
+    //
+  Global("XDFyLeave","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XDFyLeave","GLOBAL",1)
+    TriggerActivation("Tran0001",TRUE)
+END
+
+
+IF
+  Difficulty(NORMAL)
+  OR(2)
+    Dead("XD_FY")  // 
+    !AreaCheckObject("xdfy01","XD_FY")  // ~风月~
+  OR(2)
+    Dead("XD_GLGL")  // 
+    !AreaCheckObject("xdfy01","XD_GLGL")  // ~格里高利~
+    OR(2)
+    Dead("XDMAIKE")  // 
+    !AreaCheckObject("xdfy01","XDMAIKE")  // ~麦克白~
+    OR(2)
+    Dead("xdande")  // 
+    !AreaCheckObject("xdfy01","xdande")  // ~安德罗妮~
+    OR(2)
+    Dead("xdhwshd")  // 
+    !AreaCheckObject("xdfy01","xdhwshd")  // ~黑武士皇帝~
+    OR(2)
+    Dead("xdguh")  // 
+    !AreaCheckObject("xdfy01","xdguh")  // ~骨皇~
+    OR(2)
+    Dead("xdxiusi")  // 
+    !AreaCheckObject("xdfy01","xdxiusi")  // ~修斯~
+    OR(2)
+    Dead("XDLUOG")  // 
+    !AreaCheckObject("xdfy01","XDLUOG")  // ~罗格~
+    //
+  Global("XDFyLeave","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XDFyLeave","GLOBAL",1)
+    TriggerActivation("Tran0001",TRUE)
+END
+
+IF
+  Difficulty(EASY)
+  OR(2)
+    Dead("XD_FY")  // 
+    !AreaCheckObject("xdfy01","XD_FY")  // ~风月~
+  OR(2)
+    Dead("XD_GLGL")  // 
+    !AreaCheckObject("xdfy01","XD_GLGL")  // ~格里高利~
+    OR(2)
+    Dead("XDMAIKE")  // 
+    !AreaCheckObject("xdfy01","XDMAIKE")  // ~麦克白~
+    OR(2)
+    Dead("xdguh")  // 
+    !AreaCheckObject("xdfy01","xdguh")  // ~骨皇~
+    OR(2)
+    Dead("xdxiusi")  // 
+    !AreaCheckObject("xdfy01","xdxiusi")  // ~修斯~
+    OR(2)
+    Dead("XDLUOG")  // 
+    !AreaCheckObject("xdfy01","XDLUOG")  // ~罗格~
+    //
+  Global("XDFyLeave","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XDFyLeave","GLOBAL",1)
+    TriggerActivation("Tran0001",TRUE)
+END
+
+IF
+  Difficulty(EASIEST)
+  OR(2)
+    Dead("XD_FY")  // 
+    !AreaCheckObject("xdfy01","XD_FY")  // ~风月~
+  OR(2)
+    Dead("XD_GLGL")  // 
+    !AreaCheckObject("xdfy01","XD_GLGL")  // ~格里高利~
+    OR(2)
+    Dead("XDMAIKE")  // 
+    !AreaCheckObject("xdfy01","XDMAIKE")  // ~麦克白~
+    OR(2)
+    Dead("xdguh")  // 
+    !AreaCheckObject("xdfy01","xdguh")  // ~骨皇~
+    OR(2)
+    Dead("XDLUOG")  // 
+    !AreaCheckObject("xdfy01","XDLUOG")  // ~罗格~
+    //
+  Global("XDFyLeave","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XDFyLeave","GLOBAL",1)
+    TriggerActivation("Tran0001",TRUE)
+END

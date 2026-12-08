@@ -1,0 +1,125 @@
+//Âó¿Ë°×
+
+IF
+  Global("FenyueFight","GLOBAL",1)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    Enemy()
+    Continue()
+END
+
+IF
+	HPPercentLT(Myself,25)
+	Global("DevaHeal","LOCALS",0)
+THEN
+	RESPONSE #100
+		ForceSpellRES("devaheal",Myself) // È¬ÓúÊõ
+		SetGlobal("DevaHeal","LOCALS",1)
+END
+
+IF
+	OR(7)
+		See(Player1)
+		See(Player2)
+		See(Player3)
+		See(NearestEnemyOf(Myself))
+		See(Player4)
+		See(Player5)
+		See(Player6)
+	Global("DemiCC","LOCALS",0)
+THEN
+	RESPONSE #100
+		SetGlobal("DemiCC","LOCALS",1)
+		ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_ENERGY)	
+		ReallyForceSpell(Myself,WIZARD_INVISIBILITY)	
+		ReallyForceSpell(Myself,WIZARD_STONE_SKIN)
+		ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_MAGIC_WEAPONS)
+		ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+		Continue()
+END
+
+
+////////////////////////////////////////
+// Original Script
+////////////////////////////////////////
+
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    Shout(89)
+    Enemy()
+END
+
+IF
+  HitBy([GOODCUTOFF],CRUSHING)
+THEN
+  RESPONSE #100
+    Shout(89)
+    Continue()
+END
+
+IF
+  OR(5)
+    AttackedBy([PC],DEFAULT)
+    AttackedBy([FAMILIAR],DEFAULT)
+    AttackedBy([ALLY],DEFAULT)
+    AttackedBy([CONTROLLED],DEFAULT)
+    AttackedBy([CHARMED],DEFAULT)
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    Shout(89)
+    Continue()
+END
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+  !Class(Myself,INNOCENT)
+THEN
+  RESPONSE #100
+    Enemy()
+    MoveToObject(LastHeardBy(Myself))
+END
+
+IF
+  Heard([ANYONE],89)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Heard([ANYONE],89)
+  !Class(Myself,INNOCENT)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(LastHeardBy(Myself))
+    Continue()
+END
+
+//************************
+
+
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPUNHOLY",Myself)
+		DestroySelf()
+END
+
+
+IF
+	!See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		RandomWalkContinuous()
+END

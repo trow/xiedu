@@ -1,0 +1,8 @@
+IF
+Global("xblv14Exists","AR0700",0)
+THEN
+RESPONSE #100
+SetGlobal("txxdlv14","GLOBAL",1)
+SetGlobal("xblv14Exists","AR0700",1)
+CreateCreature("xb_lv14",[855.1033],5)
+END
